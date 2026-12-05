@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keralavatar Specimen Sheet</title>
+<title>Keralavatar · Kerala storybook avatars</title>
+<meta name="description" content="Any string → the same hand-inked Kerala storybook SVG avatar, every time. 34 animated characters, zero dependencies, MIT.">
+<meta name="author" content="Joshua David Zoe">
+<meta name="theme-color" content="#F7F4EC">
+<link rel="canonical" href="https://jodave911.github.io/keralavatar/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keralavatar">
+<meta property="og:title" content="Keralavatar · Kerala storybook avatars">
+<meta property="og:description" content="Type any name and get the same hand-inked naadan character every time: elephants, chaya, KSRTC buses, kathakali. 34 animated SVG characters, zero dependencies.">
+<meta property="og:url" content="https://jodave911.github.io/keralavatar/">
+<meta property="og:image" content="https://jodave911.github.io/keralavatar/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keralavatar: a baby elephant, a glass of tea, a kathakali face, an autorickshaw and a pulikali tiger, hand-inked">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keralavatar · Kerala storybook avatars">
+<meta name="twitter:description" content="Any string → the same hand-inked Kerala storybook avatar, every time. 34 animated characters, zero dependencies.">
+<meta name="twitter:image" content="https://jodave911.github.io/keralavatar/assets/social-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
@@ -104,6 +123,11 @@ code{font-size:13px;overflow-wrap:anywhere;background:var(--stock);padding:2px 5
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px;margin-top:16px}
 .checks div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:8px 0;font-size:14px}
 footer{padding:28px 0 40px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule)}
+.foot{display:grid;gap:var(--s2)}
+.maker p{font-size:15px;color:var(--ink)}
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s1);padding:0;font-size:14px}
+.links a{display:inline-block;padding:10px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.links a:hover,.links a:focus-visible{border-color:var(--laterite)}
 @media(max-width:860px){.play,.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.badges{grid-auto-flow:column;padding-bottom:0}.hero{min-height:0}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cell .big svg{width:130px;height:130px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -118,7 +142,7 @@ html.kv-still svg *{animation-play-state:paused!important}
     <p class="lede">Type any name. The same <span class="hl">naadan storybook character</span> comes back every time, inked in charcoal over off-register gouache. No server, no dependencies.</p>
   </div>
   <nav class="scroll" aria-label="Sections">
-    <a href="#play">Playground</a><a href="#cast">Cast sheet</a><a href="#layers">Layers</a><a href="#thread">On a page</a><a href="#bench">Test bench</a>
+    <a href="#play">Playground</a><a href="#cast">Cast sheet</a><a href="#layers">Layers</a><a href="#thread">On a page</a><a href="#bench">Test bench</a><a href="https://github.com/jodave911/keralavatar">GitHub ↗</a>
     <button type="button" class="ghost motion-btn" id="motionBtn" aria-pressed="false">Pause motion</button>
   </nav>
 </header>
@@ -197,7 +221,18 @@ html.kv-still svg *{animation-play-state:paused!important}
 </div></section>
 </main>
 
-<footer><div class="wrap">Keralavatar v<span id="ver"></span>, generation <span id="gen"></span> · our flavour of blobatar · MIT · pigments: paper, ink, laterite, ochre, sage, monsoon, chethi.</div></footer>
+<footer><div class="wrap foot">
+  <div class="maker">
+    <p>Made by <b>Joshua David Zoe</b> in Kerala ink.</p>
+    <ul class="links">
+      <li><a href="https://github.com/jodave911">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/joshua-david-zoe/">LinkedIn</a></li>
+      <li><a href="mailto:joshuadavidzoe.work@gmail.com">joshuadavidzoe.work@gmail.com</a></li>
+      <li><a href="https://github.com/jodave911/keralavatar">Source on GitHub</a></li>
+    </ul>
+  </div>
+  <p>Keralavatar v<span id="ver"></span>, generation <span id="gen"></span> · our flavour of blobatar · MIT · pigments: paper, ink, laterite, ochre, sage, monsoon, chethi.</p>
+</div></footer>
 
 <script type="module">
 import * as KV from './src/keralavatar.js';

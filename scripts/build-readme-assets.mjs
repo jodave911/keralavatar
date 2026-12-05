@@ -51,6 +51,22 @@ const save = (name, svg) => { writeFileSync(path.join(OUT, name), svg); console.
   save('banner.svg', sheet(W, H, 'Keralavatar: Kerala storybook avatars', body));
 }
 
+/* 1b · social card (1200×630, static so the PNG snapshot is crisp) and favicon */
+{
+  const W = 1200, H = 630;
+  const row = ['anakutty', 'chaya', 'kathakali-spot', 'auto', 'pulikali'];
+  const S = 232, step = (W - 48 * 2 - S) / (row.length - 1);
+  let body = text(72, 132, 'Keralavatar', { size: 104, anchor: 'start', weight: 600 }) +
+    text(76, 190, 'any string → the same hand-inked naadan character', { size: 27, font: MONO, fill: SOFT, anchor: 'start' });
+  row.forEach((id, i) => { body += avatar('card-' + id, Math.round(48 + i * step), 236, S, { character: id, prop: 'none', animate: false, spot: 'ink-stars' }).svg; });
+  body += inkRule(56, W - 56, 500, 3);
+  body += text(72, 572, '34 characters · zero dependencies · MIT', { size: 24, font: MONO, fill: SOFT, anchor: 'start' });
+  body += text(W - 72, 572, 'jodave911.github.io/keralavatar', { size: 24, font: MONO, anchor: 'end' });
+  save('social-card.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${PAPER}"/>${body}</svg>`);
+  // favicon: the baby elephant as a badge, floating free on a transparent tab
+  save('favicon.svg', generateAvatar('favicon', { character: 'anakutty', size: 64, expression: 'cheerful-grin', prop: 'none', palette: 0, id: 'fav' }).svg);
+}
+
 /* 2 · cast sheets, one per collection */
 const COL_NAMES = {
   'naadan-fauna': ['Naadan fauna', 'monsoon creatures, round and soft'],

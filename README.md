@@ -13,7 +13,7 @@
   <a href="#the-cast">The cast</a> ·
   <a href="#for-ai-coding-agents-skills">Agent skills</a> ·
   <a href="#api">API</a> ·
-  <a href="https://jodave911.github.io/keralavatar/">Live specimen sheet</a>
+  <a href="https://jodave911.github.io/keralavatar/"><b>Live site ↗</b></a>
 </p>
 
 <p align="center">
@@ -203,6 +203,18 @@ New characters are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the `naad
 ## Credits
 
 Inspired by the seed-hashed simplicity of [Blobatar](https://blobatar.dev). The art draws on Kerala's everyday visual culture: chayakkada counters, KSRTC buses, Onam's pulikali and Maveli, kathakali chutti, and the monsoon.
+
+## Author
+
+Made by **Joshua David Zoe**.
+
+<p>
+  <a href="https://github.com/jodave911"><img alt="GitHub: jodave911" src="https://img.shields.io/badge/GitHub-jodave911-1C1C1C?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/joshua-david-zoe/"><img alt="LinkedIn: Joshua David Zoe" src="https://img.shields.io/badge/LinkedIn-Joshua%20David%20Zoe-768B9E?style=flat-square&logo=linkedin&logoColor=white"></a>
+  <a href="mailto:joshuadavidzoe.work@gmail.com"><img alt="Email: joshuadavidzoe.work@gmail.com" src="https://img.shields.io/badge/Email-joshuadavidzoe.work%40gmail.com-D96236?style=flat-square&logo=gmail&logoColor=white"></a>
+</p>
+
+Ideas, new characters or just a hello: open an issue or write to [joshuadavidzoe.work@gmail.com](mailto:joshuadavidzoe.work@gmail.com).
 
 ## Licence
 
