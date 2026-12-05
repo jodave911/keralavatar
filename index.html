@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keralavatar Specimen Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday-occasion: a printer's specimen proof for a storybook cast
+   IDEA   a letterpress specimen sheet on uncoated paper, pinned with ochre highlighter
+   PICTURE the live avatar drawn large, unboxed, with its badge crops beside it
+   COLOUR paper #FDFDFB, lamp-black ink, laterite / ochre / sage / monsoon / chethi pigments
+   TYPE   Zilla Slab headlines, IBM Plex Mono chrome, Caveat captions, Manjari for Malayalam
+   LAYOUT laptop: avatar left, traits + controls right; phone: title, avatar, controls */
+:root{color-scheme:light;--paper:#FDFDFB;--stock:#F7F4EC;--ink:#1C1C1C;--soft:#5b574f;--laterite:#D96236;--ochre:#E2B252;--sage:#739166;--monsoon:#768B9E;--chethi:#E38C7A;--rule:#E5E1D8;--hl:rgba(226,178,82,.35);--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px}
+/* spacing: one 8px scale (s1 8 · s2 16 · s3 24 · s4 32 · s6 48); avatars are framed to equal optical size by the engine */
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "IBM Plex Mono",ui-monospace,Consolas,monospace;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+p{margin:0}
+.hl{background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 88%,transparent 88%);padding:0 .15em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--rule)}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;justify-content:space-between;padding-top:28px;padding-bottom:18px}
+.lede{max-width:62ch;color:var(--soft);font-size:14px}
+nav.scroll{display:flex;gap:20px;overflow-x:auto;font-size:13px;padding-bottom:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);white-space:nowrap;padding:10px 0}
+nav a:hover{border-color:var(--laterite)}
+/* playground */
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end}
+.hero{position:relative;display:grid;place-items:center;min-height:340px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hero:focus-visible{outline:2px solid var(--laterite);outline-offset:4px}
+.spark{position:absolute;left:0;top:0;width:14px;height:14px;pointer-events:none;animation:spark .75s cubic-bezier(.2,.8,.3,1) forwards}
+.spark svg{display:block}
+@keyframes spark{from{transform:translate(var(--x0),var(--y0)) scale(.4);opacity:1}to{transform:translate(var(--x1),var(--y1)) scale(1) rotate(90deg);opacity:0}}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:var(--s1)}
+.hero svg{width:min(100%,380px);height:auto;display:block}
+.caps{font-family:Caveat,cursive;font-size:34px;line-height:1;text-align:center;margin-top:-6px}
+.caps small{display:block;font-family:Manjari,sans-serif;font-size:17px;color:var(--soft);margin-top:6px}
+.badges{display:grid;gap:var(--s3);justify-items:center;padding-bottom:var(--s6)}
+.badge{display:grid;justify-items:center;gap:var(--s1);font-size:13px;color:var(--soft)}
+.crop{display:grid;place-items:center;overflow:visible}
+.crop svg{display:block;overflow:visible}
+.panel{display:grid;gap:18px}
+.seedrow{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],select{font:16px "IBM Plex Mono",monospace;color:var(--ink);background:var(--paper);border:1px solid #cfc9bc;border-radius:2px;padding:9px 10px;min-height:44px}
+input[type=text]{flex:1 1 220px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,.cell:focus-visible{outline:2px solid var(--laterite);outline-offset:2px}
+button{font:500 14px "IBM Plex Mono",monospace;min-height:44px;padding:0 16px;border-radius:2px;cursor:pointer;border:1px solid var(--ink)}
+.solid{background:var(--ink);color:var(--paper)}
+.ghost{background:var(--paper);color:var(--ink)}
+.ghost:hover{background:var(--hl)}
+.solid:active,.ghost:active{transform:translateY(1px)}
+.pins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}
+.pins label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.toggles label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.toggles input{width:18px;height:18px;accent-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:400;color:var(--soft);width:34%}
+.sw{display:inline-block;width:14px;height:14px;border-radius:40% 55% 45% 50%;vertical-align:-2px;margin-right:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+code{font-size:13px;overflow-wrap:anywhere;background:var(--stock);padding:2px 5px}
+.endpoint{font-size:13px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+.toast{min-height:20px;font-size:13px;color:var(--sage)}
+/* cast sheet */
+.coll{margin-top:var(--s6)}
+.coll h3{font-size:24px;display:flex;gap:var(--s2);align-items:baseline;flex-wrap:wrap;padding-bottom:var(--s1);border-bottom:1px solid var(--rule)}
+.coll h3 span{font:13px "IBM Plex Mono",monospace;color:var(--soft);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 var(--s3);margin-top:var(--s1)}
+.cell{display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;justify-items:center;row-gap:var(--s1);padding:var(--s3) var(--s1);border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;border-radius:0;min-height:0}
+.cell:hover{background:linear-gradient(transparent 70%,var(--hl) 70%)}
+.cell .big svg{width:160px;height:160px;display:block}
+.cell .nm{font-family:Caveat,cursive;font-size:26px;line-height:1}
+.cell .ml{font-family:Manjari,sans-serif;font-size:14px;color:var(--soft)}
+.cell .ml{text-align:center;max-width:22ch}
+.cell .tiny{display:flex;gap:var(--s2);align-items:center;margin-top:var(--s1)}
+.ok{color:var(--sage);font-size:12px}.bad{color:var(--laterite);font-size:12px;font-weight:500}
+.rare{font-size:12px;background:var(--hl);padding:0 4px}
+/* layers */
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:var(--s3) var(--s2);margin-top:var(--s2)}
+.strip figure{margin:0;display:grid;justify-items:center;align-content:start;gap:var(--s1)}
+.strip svg{width:120px;height:120px}
+.strip figcaption{font-size:13px;color:var(--soft);text-align:center}
+.layers{display:grid;gap:30px}
+/* thread */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.thread{list-style:none;margin:var(--s2) 0 0;padding:0}
+.thread li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--s2);align-items:start;padding:var(--s2) 0;border-bottom:1px solid var(--rule);font-size:14px}
+.thread b{font-weight:500}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:var(--s2);justify-items:center;margin-top:var(--s2)}
+.wall .crop{width:48px;height:48px}
+/* bench */
+.score{font-family:"Zilla Slab",serif;font-size:clamp(44px,7vw,72px);line-height:1}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px;margin-top:16px}
+.checks div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding:8px 0;font-size:14px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule)}
+@media(max-width:860px){.play,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}.badges{grid-auto-flow:column;padding-bottom:0}.hero{min-height:0}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cell .big svg{width:130px;height:130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.motion-btn{flex:none;min-height:36px;padding:0 14px;font-size:13px}
+html.kv-still svg *{animation-play-state:paused!important}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div>
+    <h1>Keralavatar</h1>
+    <p class="lede">Type any name. The same <span class="hl">naadan storybook character</span> comes back every time, inked in charcoal over off-register gouache. No server, no dependencies.</p>
+  </div>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#play">Playground</a><a href="#cast">Cast sheet</a><a href="#layers">Layers</a><a href="#thread">On a page</a><a href="#bench">Test bench</a>
+    <button type="button" class="ghost motion-btn" id="motionBtn" aria-pressed="false">Pause motion</button>
+  </nav>
+</header>
+
+<main>
+<section id="play" class="band"><div class="wrap play">
+  <div class="stage">
+    <div>
+      <div class="hero" id="hero" role="button" tabindex="0"></div>
+      <div class="caps" id="caps" aria-live="polite"></div>
+      <p class="hint">Move your pointer and it watches you. Click or press Enter and it reacts.</p>
+    </div>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="panel">
+    <form class="seedrow" id="seedForm">
+      <input type="text" id="seed" value="anu.krishnan" aria-label="Seed (username, email or any text)" autocomplete="off" spellcheck="false">
+      <button type="button" class="ghost" id="shuffle">Shuffle</button>
+    </form>
+    <div class="pins">
+      <label for="pCollection">Collection<select id="pCollection"></select></label>
+      <label for="pCharacter">Character<select id="pCharacter"></select></label>
+      <label for="pExpression">Expression<select id="pExpression"></select></label>
+      <label for="pProp">Prop<select id="pProp"></select></label>
+      <label for="pSpot">Spot mark<select id="pSpot"></select></label>
+      <label for="pPalette">Palette<select id="pPalette"></select></label>
+      <label for="pBg">Background<select id="pBg"><option>none</option><option>circle</option><option>squircle</option><option>square</option></select></label>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tBoil"> Line boil</label>
+      <label><input type="checkbox" id="tLabel"> Hand label</label>
+      <label><input type="checkbox" id="tGrain" checked> Paper grain</label>
+    </div>
+    <table><tbody id="traits"></tbody></table>
+    <div class="actions">
+      <button class="solid" id="copySvg" type="button">Copy SVG</button>
+      <button class="ghost" id="copyUri" type="button">Copy data URI</button>
+      <button class="ghost" id="dl" type="button">Download .svg</button>
+      <button class="ghost" id="reset" type="button">Clear pins</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <p class="endpoint">Edge route: <code id="route"></code></p>
+  </div>
+</div></section>
+
+<section id="cast" class="band"><div class="wrap">
+  <h2>The cast, 34 characters</h2>
+  <p class="note">Each one drawn at hero size, then cropped to 48, 32 and 20 px badges. A tick means it passed every structural check. Click one to load it in the playground.</p>
+  <div id="castSheet"></div>
+</div></section>
+
+<section id="layers" class="band"><div class="wrap layers">
+  <div><h2>Expressions</h2><div class="strip" id="exprStrip"></div></div>
+  <div><h2>Wearable props</h2><div class="strip" id="propStrip"></div></div>
+  <div><h2>Floating spot marks</h2><div class="strip" id="spotStrip"></div></div>
+</div></section>
+
+<section id="thread" class="band"><div class="wrap split">
+  <div>
+    <h2>In a comment thread</h2>
+    <p class="note">Twelve avatars on one page at 32 px, each with its own filter ids. Names are sample data.</p>
+    <ul class="thread" id="threadList"></ul>
+  </div>
+  <div>
+    <h2>A wall of 60 seeds</h2>
+    <p class="note">Seeds <code>user0</code> to <code>user59</code>, unpinned. Rare ones carry a kanikkonna sprig.</p>
+    <div class="wall" id="wall"></div>
+  </div>
+</div></section>
+
+<section id="bench" class="band"><div class="wrap">
+  <h2>Test bench</h2>
+  <p class="note">Re-run in your browser on load: every character × every expression × 4 sizes, parsed with DOMParser and measured with getBBox.</p>
+  <div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;margin-top:12px"><span class="score" id="score">…</span><span id="scoreNote" class="note"></span></div>
+  <div class="checks" id="checks"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Keralavatar v<span id="ver"></span>, generation <span id="gen"></span> · our flavour of blobatar · MIT · pigments: paper, ink, laterite, ochre, sage, monsoon, chethi.</div></footer>
+
+<script type="module">
+import * as KV from './src/keralavatar.js';
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const IDS = Object.keys(KV.CAST);
+const A = (seed, o = {}) => KV.generateAvatar(seed, { animate: true, ...o });
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
+const COLL_NAMES = { 'naadan-fauna': 'Fauna & monsoon', chayakkada: 'Chayakkada', 'naadan-transit': 'Transit & street', 'storybook-utsavam': 'Folk & festival', 'malabar-portraits': 'Malabar portraits' };
+const SAMPLE = ['anu.krishnan', 'rahul@kochi.dev', 'meera_t', 'jose-p', 'fathima.n', 'arjun', 'devika s', 'shibu', 'ammu', 'nithin.r', 'sreya', 'binoy'];
+const TOKEN_BY_HEX = Object.fromEntries(Object.entries(KV.TOKENS).map(([k, v]) => [v, k]));
+$('ver').textContent = KV.VERSION; $('gen').textContent = KV.GEN;
+
+const opt = (v, t = v) => `<option value="${esc(v)}">${esc(t)}</option>`;
+$('pCollection').innerHTML = opt('', 'hashed') + Object.keys(KV.COLLECTIONS).map((c) => opt(c)).join('');
+const fillChars = () => {
+  const c = $('pCollection').value, cur = $('pCharacter').value;
+  const ids = c ? KV.COLLECTIONS[c] : IDS;
+  $('pCharacter').innerHTML = opt('', 'hashed') + ids.map((i) => opt(i, KV.CAST[i].name)).join('');
+  if (ids.includes(cur)) $('pCharacter').value = cur;
+};
+fillChars();
+$('pExpression').innerHTML = opt('', 'hashed') + KV.EXPRESSIONS.map((e) => opt(e)).join('');
+$('pProp').innerHTML = opt('', 'hashed') + KV.PROPS.map((e) => opt(e)).join('');
+$('pSpot').innerHTML = opt('', 'hashed') + KV.SPOTS.map((e) => opt(e)).join('');
+
+const pins = () => {
+  const o = {};
+  for (const [k, el] of [['collection', 'pCollection'], ['character', 'pCharacter'], ['expression', 'pExpression'], ['prop', 'pProp'], ['spot', 'pSpot']]) if ($(el).value) o[k] = $(el).value;
+  if ($('pPalette').value !== '') o.palette = +$('pPalette').value;
+  return o;
+};
+const fillPalettes = (charId) => {
+  const cur = $('pPalette').value;
+  const pals = KV.CAST[charId].palettes;
+  $('pPalette').innerHTML = opt('', 'hashed') + pals.map((p, i) => opt(String(i), `${i} · ${p.join(' / ')}`)).join('');
+  if (cur !== '' && pals[+cur]) $('pPalette').value = cur;
+};
+
+let current = null;
+function render() {
+  const seed = $('seed').value;
+  const p = pins();
+  const base = KV.traitsFor(seed, p);
+  fillPalettes(base.character);
+  const o = { ...pins(), boil: $('tBoil').checked, label: $('tLabel').checked, grain: $('tGrain').checked, background: $('pBg').value };
+  current = A(seed, { ...o, size: 380 }); // canonical SVG: what Copy exports
+  const t = current.traits;
+  $('hero').innerHTML = A(seed, { ...o, size: 380, id: 'play-hero' }).svg; // page instance: ids can't clash with the rest of the sheet
+  $('caps').innerHTML = $('tLabel').checked ? `<small>${esc(t.ml)}</small>` : `${esc(t.name)}<small>${esc(t.ml)}</small>`;
+  $('badges').innerHTML = [48, 32, 20].map((s) => `<div class="badge"><div class="crop" style="width:${s}px;height:${s}px">${A(seed, { ...o, size: s, id: 'play-' + s }).svg}</div>${s}px</div>`).join('');
+  const sw = t.palette.map((h, i) => `<span class="sw" style="background:${h}"></span>${esc(t.paletteTokens[i] || TOKEN_BY_HEX[h])}`).join(' ');
+  const rows = [
+    ['seed (normalised)', esc(t.seed) || '<i>empty</i>'], ['collection', esc(t.collection)], ['character', `${esc(t.character)}${t.rare ? ' <span class="rare">rare</span>' : ''}`],
+    ['palette', sw], ['expression', esc(t.expression)], ['prop', esc(t.prop)], ['spot mark', esc(t.spot)],
+    ['motion', `${esc(t.motion)} · ${KV.CAST[t.character].motion[2]}s`], ['on click', esc(t.reaction)],
+    ['wash offset', `${t.dx}, ${t.dy}`], ['variant', esc(t.variant || '—')], ['hash', '0x' + KV.fnv1a(t.seed).toString(16).padStart(8, '0')],
+  ];
+  $('traits').innerHTML = rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('');
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(o)) if (v !== '' && v !== false && !(k === 'grain' && v) && !(k === 'background' && v === 'none')) q.set(k, v);
+  $('route').textContent = `/avatar/${encodeURIComponent(t.seed || 'x')}.svg${q.toString() ? '?' + q : ''}`;
+  try { localStorage.setItem('kv-seed', seed); } catch {}
+  $('hero').setAttribute('aria-label', `${t.name}: click or press Enter to poke`);
+  heroReady();
+  observeAll($('play'));
+}
+
+/* motion housekeeping: pause avatars that are off screen */
+const io = new IntersectionObserver((es) => { for (const e of es) e.target.style.setProperty('--kv-play', e.isIntersecting ? 'running' : 'paused'); }, { rootMargin: '120px' });
+function observeAll(root) { root.querySelectorAll('svg[data-keralavatar]').forEach((s) => io.observe(s)); }
+/* page-wide pause: anything that loops for more than five seconds needs a way to stop it */
+const motionBtn = $('motionBtn');
+function setStill(still) {
+  document.documentElement.classList.toggle('kv-still', still);
+  motionBtn.setAttribute('aria-pressed', String(still));
+  motionBtn.textContent = still ? 'Play motion' : 'Pause motion';
+  try { localStorage.setItem('kv-still', still ? '1' : ''); } catch {}
+}
+motionBtn.addEventListener('click', () => setStill(!document.documentElement.classList.contains('kv-still')));
+try { if (localStorage.getItem('kv-still')) setStill(true); } catch {}
+
+/* hero: eyes follow the pointer, body leans toward it, click pokes */
+const heroEl = $('hero');
+let lastPt = null, eyeFx = 0.5, eyeFy = 0.45, raf = 0, pokeT = 0;
+function heroReady() {
+  const svg = heroEl.querySelector('svg'); if (!svg) return;
+  const R = svg.getBoundingClientRect(), eyes = [...svg.querySelectorAll('[class^="kv-gaze"]')];
+  if (eyes.length && R.width) {
+    const rs = eyes.map((e) => e.getBoundingClientRect());
+    eyeFx = (rs.reduce((a, b) => a + b.left + b.width / 2, 0) / rs.length - R.left) / R.width;
+    eyeFy = (rs.reduce((a, b) => a + b.top + b.height / 2, 0) / rs.length - R.top) / R.height;
+  }
+  aim();
+}
+function aim() {
+  raf = 0;
+  const svg = heroEl.querySelector('svg'); if (!svg) return;
+  let gx = 0, gy = 0, lean = 0;
+  if (lastPt) {
+    const R = svg.getBoundingClientRect();
+    const dx = lastPt.x - (R.left + eyeFx * R.width), dy = lastPt.y - (R.top + eyeFy * R.height);
+    const d = Math.hypot(dx, dy) || 1, reach = Math.min(1, d / (R.width * 0.5)), k = svg.viewBox.baseVal.width / 200;
+    gx = (dx / d) * reach * 3.4 * k; gy = (dy / d) * reach * 2.8 * k;
+    lean = Math.max(-1, Math.min(1, dx / R.width)) * 5;
+  }
+  svg.style.setProperty('--kv-gx', gx.toFixed(2));
+  svg.style.setProperty('--kv-gy', gy.toFixed(2));
+  svg.style.setProperty('--kv-lean', lean.toFixed(2));
+}
+const queueAim = () => { if (!raf) raf = requestAnimationFrame(aim); };
+document.addEventListener('pointermove', (e) => { lastPt = { x: e.clientX, y: e.clientY }; queueAim(); }, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { lastPt = null; queueAim(); });
+addEventListener('scroll', queueAim, { passive: true });
+
+function poke(svg, x, y) {
+  if (!svg) return;
+  svg.classList.remove('kv-poke'); void svg.getBoundingClientRect(); svg.classList.add('kv-poke');
+  clearTimeout(svg._pokeT); svg._pokeT = setTimeout(() => svg.classList.remove('kv-poke'), 360);
+  if (svg.closest('#hero') && !REDUCED.matches) burst(x, y);
+}
+const SPARK_COLORS = ['var(--laterite)', 'var(--ochre)', 'var(--chethi)', 'var(--sage)', 'var(--ink)'];
+function burst(x, y) {
+  const H = heroEl.getBoundingClientRect();
+  const ox = (x ?? H.left + H.width / 2) - H.left, oy = (y ?? H.top + H.height / 2) - H.top;
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + Math.random() * 0.5, d = 46 + Math.random() * 34;
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.style.cssText = `--x0:${ox - 7}px;--y0:${oy - 7}px;--x1:${ox - 7 + Math.cos(a) * d}px;--y1:${oy - 7 + Math.sin(a) * d}px;color:${SPARK_COLORS[i % SPARK_COLORS.length]}`;
+    s.innerHTML = i % 2 ? '<svg viewBox="-6 -6 12 12" width="14" height="14"><path d="M0-5Q0 0 5 0Q0 0 0 5Q0 0-5 0Q0 0 0-5Z" fill="currentColor"/></svg>'
+      : '<svg viewBox="-6 -6 12 12" width="12" height="12"><path d="M3.2 0C3.2 1.8 1.8 3 0 3.1C-1.8 3-3.3 1.8-3.2 0C-3.1-1.9-1.7-3.1 0-3.2C1.8-3.1 3.2-1.8 3.2 0Z" fill="currentColor"/></svg>';
+    heroEl.appendChild(s);
+    s.addEventListener('animationend', () => s.remove());
+  }
+}
+heroEl.addEventListener('click', (e) => poke(heroEl.querySelector('svg'), e.clientX, e.clientY));
+heroEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(heroEl.querySelector('svg')); } });
+/* every other avatar on the page reacts when you hover it */
+document.addEventListener('pointerover', (e) => {
+  const svg = e.target.closest?.('svg[data-keralavatar]');
+  if (svg && !svg.closest('#hero') && !svg.classList.contains('kv-poke') && e.pointerType === 'mouse') poke(svg);
+});
+
+let toastT;
+const toast = (m) => { $('toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => ($('toast').textContent = ''), 2600); };
+const copy = async (text, what) => {
+  try { await navigator.clipboard.writeText(text); toast(`${what} copied (${text.length.toLocaleString()} characters).`); }
+  catch { toast('Clipboard blocked here. Select the route text instead.'); }
+};
+$('copySvg').onclick = () => copy(current.svg, 'SVG');
+$('copyUri').onclick = () => copy(current.uri, 'Data URI');
+$('dl').onclick = () => {
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([current.svg], { type: 'image/svg+xml' }));
+    a.download = `keralavatar-${current.traits.character}.svg`; a.click();
+    toast('Download started. If nothing appears, this viewer blocks downloads; use Copy SVG.');
+  } catch { toast('Downloads are blocked in this viewer; use Copy SVG.'); }
+};
+if (window.self !== window.top) $('dl').hidden = true; // framed viewers cannot save files; Copy SVG covers it
+$('reset').onclick =() => { for (const id of ['pCollection', 'pCharacter', 'pExpression', 'pProp', 'pSpot', 'pPalette']) $(id).value = ''; fillChars(); render(); };
+$('shuffle').onclick = () => { $('seed').value = SAMPLE[Math.floor(Math.random() * SAMPLE.length)] + Math.floor(Math.random() * 900 + 100); render(); };
+$('seedForm').onsubmit = (e) => { e.preventDefault(); render(); };
+$('seed').addEventListener('input', render);
+$('pCollection').addEventListener('change', () => { fillChars(); render(); });
+for (const id of ['pCharacter', 'pExpression', 'pProp', 'pSpot', 'pPalette', 'pBg', 'tBoil', 'tLabel', 'tGrain']) $(id).addEventListener('change', render);
+try { const s = localStorage.getItem('kv-seed'); if (s) $('seed').value = s; } catch {}
+
+/* checks */
+const parser = new DOMParser();
+function check(id) {
+  const fails = [];
+  for (const animate of [false, true]) for (const e of KV.EXPRESSIONS) for (const size of [200, 48, 32, 20]) {
+    const { svg } = KV.generateAvatar('bench-' + id, { character: id, expression: e, size, animate });
+    const tag = `${e}@${size}${animate ? ' animated' : ''}`;
+    if (animate && !svg.includes(`kv-body-`)) fails.push(`${tag}: no idle motion`);
+    if (/<circle|<rect|NaN|undefined/.test(svg)) fails.push(`${tag}: forbidden token`);
+    const doc = parser.parseFromString(svg, 'image/svg+xml');
+    if (doc.querySelector('parsererror')) fails.push(`${tag}: XML parse error`);
+    if (size <= 48 && (/<filter|<text/.test(svg) || /\sid="(?!kvm-)/.test(svg))) fails.push(`${tag}: badge carries filters/text/stray ids`);
+    if (svg !== KV.generateAvatar('bench-' + id, { character: id, expression: e, size, animate }).svg) fails.push(`${tag}: not deterministic`);
+  }
+  return fails;
+}
+function bboxOk(host) {
+  const svg = host.querySelector('svg'); if (!svg) return true;
+  const v = svg.viewBox.baseVal, m = 4;
+  for (const g of svg.querySelectorAll('.gouache-fill,.charcoal-ink')) {
+    const b = g.getBBox();
+    if (b.x < v.x - m || b.y < v.y - m || b.x + b.width > v.x + v.width + m || b.y + b.height > v.y + v.height + m) return false;
+  }
+  return true;
+}
+
+/* cast sheet */
+const results = {};
+$('castSheet').innerHTML = Object.entries(KV.COLLECTIONS).map(([cid, ids]) => `
+  <div class="coll"><h3>${esc(COLL_NAMES[cid] || cid)} <span>${esc(cid)} · ${ids.length}</span></h3>
+  <div class="grid">${ids.map((id) => {
+    const c = KV.CAST[id];
+    const big = A(id, { character: id, size: 160 }).svg;
+    const tiny = [48, 32, 20].map((s) => `<div class="crop" style="width:${s}px;height:${s}px">${A(id, { character: id, size: s, background: 'none' }).svg}</div>`).join('');
+    return `<button class="cell" type="button" data-id="${esc(id)}" title="${esc(c.note)}"><div class="big" data-big="${esc(id)}">${big}</div>
+      <div class="nm">${esc(c.name)}${c.rare ? ' <span class="rare">rare</span>' : ''}</div><div class="ml">${esc(c.ml)} · ${esc(c.note)}</div>
+      <div class="tiny">${tiny}<span class="ok" data-res="${esc(id)}">…</span></div></button>`;
+  }).join('')}</div></div>`).join('');
+document.querySelectorAll('.cell').forEach((b) => b.addEventListener('click', () => {
+  const id = b.dataset.id; $('pCollection').value = ''; fillChars(); $('pCharacter').value = id; render();
+  $('play').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+
+/* layers */
+const fig = (svg, cap) => `<figure>${svg}<figcaption>${esc(cap)}</figcaption></figure>`;
+$('exprStrip').innerHTML = KV.EXPRESSIONS.map((e) => fig(A('layers', { character: 'anakutty', expression: e, prop: 'none', spot: 'ink-stars', size: 120 }).svg, e)).join('');
+const propHost = { 'wire-glasses': 'chaya', 'olakkuda-tilt': 'pazhampori', 'kasavu-ribbon': 'kindi', 'mullappoo-string': 'portrait-bun', 'chethi-flower': 'naadan-poocha', 'nettipattam-band': 'anakutty', 'thorthu-headband': 'portrait-mustache', none: 'karikku' };
+$('propStrip').innerHTML = KV.PROPS.map((p) => fig(A('props', { character: propHost[p], prop: p, expression: 'cozy-squint', spot: 'ink-stars', size: 120 }).svg, `${p} · ${propHost[p]}`)).join('');
+$('spotStrip').innerHTML = KV.SPOTS.map((s) => fig(A('spots', { character: 'karikku', spot: s, prop: 'none', expression: 'cheerful-grin', size: 120 }).svg, s)).join('');
+
+/* thread + wall */
+const LINES = ['Ee chaya kollaam.', 'Monsoon is here, umbrellas out.', 'Who took the last pazhampori?', 'Boat race on Saturday!', 'Shipping the fix tonight.', 'Reviewed, looks good.', 'Power cut again in Aluva.', 'Onam leave approved?', 'Kattan and code till 2am.', 'Merged. Thanks!', 'Bus was late, sorry.', 'See you at the chayakkada.'];
+$('threadList').innerHTML = SAMPLE.map((n, i) => `<li><div class="crop" style="width:32px;height:32px">${A(n, { size: 32 }).svg}</div><div><b>${esc(n)}</b> · <span class="note">${esc(KV.traitsFor(n).name)}</span><br>${esc(LINES[i])}</div></li>`).join('');
+$('wall').innerHTML = Array.from({ length: 60 }, (_, i) => `<div class="crop" title="user${i} · ${esc(KV.traitsFor('user' + i).name)}">${A('user' + i, { size: 48 }).svg}</div>`).join('');
+
+render();
+observeAll(document);
+
+/* bench (after first paint) */
+setTimeout(() => {
+  let pass = 0; const all = [];
+  for (const id of IDS) {
+    const fails = check(id);
+    if (!bboxOk(document.querySelector(`[data-big="${CSS.escape(id)}"]`))) fails.push('hero drawing spills outside the viewBox');
+    results[id] = fails; if (!fails.length) pass++; all.push(...fails.map((f) => `${id} ${f}`));
+    const el = document.querySelector(`[data-res="${CSS.escape(id)}"]`);
+    el.textContent = fails.length ? `✗ ${fails.length}` : '✓'; el.className = fails.length ? 'bad' : 'ok';
+    if (fails.length) el.title = fails.join('\n');
+  }
+  const pageIds = [...document.querySelectorAll('[id]')].map((n) => n.id);
+  const dupIds = pageIds.length - new Set(pageIds).size;
+  const thr = SAMPLE.map((n) => A(n, { size: 200 }).svg).join('');
+  const filterIds = [...thr.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  const N = 20000; let rare = 0; const seen = new Set();
+  for (let i = 0; i < N; i++) { const t = KV.traitsFor('user' + i); if (t.rare) rare++; seen.add(t.character); }
+  const rows = [
+    ['Characters passing', `${pass} / ${IDS.length}`, pass === IDS.length],
+    ['Renders checked (static + animated)', (IDS.length * KV.EXPRESSIONS.length * 8).toLocaleString(), true],
+    ['Distinct motion signatures', `${new Set(IDS.map((i) => KV.CAST[i].motion.join(' '))).size} / ${IDS.length}`, new Set(IDS.map((i) => KV.CAST[i].motion.join(' '))).size === IDS.length],
+    ['Filter ids unique across 12 hero avatars', `${new Set(filterIds).size} / ${filterIds.length}`, new Set(filterIds).size === filterIds.length],
+    ['Duplicate element ids on this page', String(dupIds), dupIds === 0],
+    ['Characters reached by 20,000 seeds', `${seen.size} / ${IDS.length}`, seen.size === IDS.length],
+    ['Rare rate over 20,000 seeds', (rare / N * 100).toFixed(2) + '%', rare / N > 0.035 && rare / N < 0.065],
+    ['Same seed, same SVG (anu.krishnan)', A('anu.krishnan').svg === A('  ANU.krishnan ').svg ? 'identical' : 'differs', A('anu.krishnan').svg === A('  ANU.krishnan ').svg],
+  ];
+  $('checks').innerHTML = rows.map(([k, v, ok]) => `<div><span>${esc(k)}</span><span class="${ok ? 'ok' : 'bad'}">${esc(v)} ${ok ? '✓' : '✗'}</span></div>`).join('') +
+    all.slice(0, 40).map((f) => `<div><span class="bad">${esc(f)}</span><span></span></div>`).join('');
+  $('score').textContent = `${pass}/${IDS.length}`;
+  $('scoreNote').textContent = pass === IDS.length ? 'Every character passed every check.' : `${IDS.length - pass} characters need attention; failures listed below.`;
+  window.__kvBench = { pass, total: IDS.length, failures: all, rows };
+}, 60);
+}
+</script>
+</body>
+</html>

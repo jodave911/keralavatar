@@ -1,0 +1,56 @@
+{
+  "name": "keralavatar",
+  "version": "1.0.0",
+  "description": "Any string to the same hand-inked Kerala storybook SVG avatar, every time. 34 animated characters, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "jodave911",
+  "homepage": "https://jodave911.github.io/keralavatar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jodave911/keralavatar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jodave911/keralavatar/issues"
+  },
+  "main": "src/keralavatar.js",
+  "exports": {
+    ".": "./src/keralavatar.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "keralavatar": "bin/keralavatar.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "avatar",
+    "avatars",
+    "svg",
+    "identicon",
+    "generative-art",
+    "deterministic",
+    "kerala",
+    "malayalam",
+    "illustration",
+    "animated",
+    "agent-skills",
+    "claude-code"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "assets": "node scripts/build-readme-assets.mjs",
+    "sheet": "node bin/keralavatar.mjs --sheet out",
+    "prepublishOnly": "npm test"
+  }
+}
